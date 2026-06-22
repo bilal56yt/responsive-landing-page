@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TechFlow — Responsive Landing Page</title>
+<style>
+  :root {
+    --bg: #0a0f1f;
+    --accent: #9cc7e0;
+    --text: #e8eef7;
+    --muted: #9fb0c7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
+
+  /* NAV */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px; position: sticky; top: 0;
+    background: rgba(10,15,31,.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .logo { font-size: 24px; font-weight: 800; color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; transition: .2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-btn {
+    background: linear-gradient(135deg, #9cc7e0, #5e9fc4);
+    color: #08263a; border: none; padding: 10px 24px;
+    border-radius: 25px; font-weight: 700; cursor: pointer; font-size: 14px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 90vh; display: grid; place-items: center; text-align: center;
+    padding: 60px 20px;
+    background: radial-gradient(800px at 50% 20%, rgba(94,159,196,.15), transparent 60%);
+  }
+  .hero h1 { font-size: clamp(42px, 8vw, 96px); font-weight: 800; line-height: 1; margin-bottom: 20px; }
+  .hero h1 span { background: linear-gradient(135deg, #e8eef7, #9cc7e0, #5e9fc4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); font-size: 20px; max-width: 580px; margin: 0 auto 36px; }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: linear-gradient(135deg, #9cc7e0, #5e9fc4); color: #08263a; padding: 16px 36px; border-radius: 30px; font-weight: 700; font-size: 16px; border: none; cursor: pointer; }
+  .btn-secondary { background: transparent; color: var(--accent); padding: 16px 36px; border-radius: 30px; font-weight: 700; font-size: 16px; border: 1px solid rgba(156,199,224,.4); cursor: pointer; }
+
+  /* FEATURES */
+  .features { padding: 100px 60px; }
+  .features h2 { text-align: center; font-size: clamp(32px, 5vw, 56px); font-weight: 800; margin-bottom: 12px; }
+  .features .sub { text-align: center; color: var(--accent); margin-bottom: 60px; font-size: 18px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feat-card {
+    background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 20px; padding: 36px 28px; transition: .3s;
+  }
+  .feat-card:hover { border-color: var(--accent); transform: translateY(-6px); }
+  .feat-icon { font-size: 42px; margin-bottom: 18px; }
+  .feat-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .feat-card p { color: var(--muted); line-height: 1.7; }
+
+  /* CTA */
+  .cta {
+    padding: 100px 60px; text-align: center;
+    background: radial-gradient(700px at 50% 50%, rgba(94,159,196,.1), transparent 60%);
+  }
+  .cta h2 { font-size: clamp(32px, 5vw, 56px); font-weight: 800; margin-bottom: 16px; }
+  .cta p { color: var(--muted); font-size: 18px; margin-bottom: 36px; }
+
+  footer { text-align: center; padding: 30px; color: var(--muted); border-top: 1px solid rgba(255,255,255,.06); font-size: 14px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .features { padding: 60px 20px; }
+    .cards { grid-template-columns: 1fr; }
+    .cta { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">TechFlow</div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-btn">Get Started</button>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Build <span>Faster</span><br>Launch <span>Smarter</span></h1>
+    <p>A modern, responsive web experience built with clean HTML, CSS & JavaScript. Fast, lightweight, and mobile-first.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">🚀 Get Started</button>
+      <button class="btn-secondary">Learn More →</button>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <h2>Why Choose <span style="color:var(--accent)">TechFlow?</span></h2>
+  <p class="sub">Everything you need to build modern websites</p>
+  <div class="cards">
+    <div class="feat-card">
+      <div class="feat-icon">⚡</div>
+      <h3>Fast Performance</h3>
+      <p>Optimized code that loads instantly on any device or connection speed.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📱</div>
+      <h3>Fully Responsive</h3>
+      <p>Looks perfect on mobile, tablet and desktop screens automatically.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎨</div>
+      <h3>Modern Design</h3>
+      <p>Clean, professional UI with smooth animations and dark theme aesthetics.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <h2>Ready to <span style="color:var(--accent)">Get Started?</span></h2>
+  <p>Let's build something amazing together.</p>
+  <button class="btn-primary">📩 Contact Me</button>
+</section>
+
+<footer>
+  &copy; 2025 Muhammad Bilal — Web Developer. All rights reserved.
+</footer>
+
+</body>
+</html>
